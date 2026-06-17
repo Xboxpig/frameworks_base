@@ -767,15 +767,6 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
     public void bindConnectivityManager() {
         mConnManager = Objects.requireNonNull(mContext.getSystemService(ConnectivityManager.class),
                 "missing ConnectivityManager");
-
-        // Listen for permission changes and forward to ConnectivityService
-        PermissionManagerServiceInternal pm = LocalServices.getService(
-                PermissionManagerServiceInternal.class);
-        PackageManagerInternal pmi = LocalServices.getService(PackageManagerInternal.class);
-        pm.addOnRuntimePermissionStateChangedListener((packageName, userId) -> {
-            int uid = pmi.getPackageUid(packageName, PackageManager.GET_PERMISSIONS, userId);
-            mConnManager.onPackagePermissionChanged(uid);
-        });
     }
 
     @GuardedBy("mUidRulesFirstLock")
